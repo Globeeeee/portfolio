@@ -3,13 +3,13 @@ import { experience } from "../data/content";
 import { useInView } from "../hooks/useInView";
 
 function ExperienceItem({ role, index }) {
-  const [ref, visible] = useInView({ threshold: 0.12 });
+  const [ref, visible] = useInView({ threshold: 0.05 });
 
   return (
     <li
       ref={ref}
       className={`exp-reveal exp-item ${visible ? "is-visible" : ""}`}
-      style={{ "--reveal-delay": `${Math.min(index, 5) * 60}ms` }}
+      style={{ "--reveal-delay": `${Math.min(index, 5) * 30}ms` }}
     >
       <div className="exp-rail" aria-hidden="true">
         <span className={`exp-dot ${role.current ? "exp-dot-current" : ""}`} />

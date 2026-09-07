@@ -89,7 +89,7 @@ function ProjectCard({ project, index }) {
     <li
       ref={ref}
       className={`project-reveal min-w-0 ${visible ? "is-visible" : ""}`}
-      style={{ "--reveal-delay": `${Math.min(index, 6) * 70}ms` }}
+      style={{ "--reveal-delay": `${Math.min(index, 6) * 30}ms` }}
     >
       <RowTag
         {...rowProps}

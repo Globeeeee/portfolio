@@ -9,7 +9,7 @@ function CertItem({ cert, index }) {
     <li
       ref={ref}
       className={`stack-reveal cert-item ${visible ? "is-visible" : ""}`}
-      style={{ "--reveal-delay": `${Math.min(index, 8) * 40}ms` }}
+      style={{ "--reveal-delay": `${Math.min(index, 8) * 20}ms` }}
     >
       <span className="cert-index" aria-hidden="true">
         {String(index + 1).padStart(2, "0")}

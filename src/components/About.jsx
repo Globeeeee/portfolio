@@ -3,12 +3,12 @@ import { about, stats } from "../data/content";
 import { useInView } from "../hooks/useInView";
 
 function StatItem({ stat, index }) {
-  const [ref, visible] = useInView({ threshold: 0.2 });
+  const [ref, visible] = useInView({ threshold: 0.08 });
   return (
     <li
       ref={ref}
       className={`stat-reveal stat-tile ${visible ? "is-visible" : ""}`}
-      style={{ "--reveal-delay": `${index * 80}ms` }}
+      style={{ "--reveal-delay": `${index * 35}ms` }}
     >
       <div className="font-display text-[2rem] font-bold leading-none tracking-tight text-[var(--accent)] sm:text-[2.35rem]">
         {stat.n}

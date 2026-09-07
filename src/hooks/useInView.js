@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from "react";
 
 export function useInView(options = {}) {
   const {
-    threshold = 0.08,
-    rootMargin = "0px 0px -8% 0px",
+    threshold = 0.01,
+    // Start reveal before the element is fully on screen
+    rootMargin = "0px 0px 18% 0px",
     once = true,
   } = options;
   const ref = useRef(null);
@@ -13,7 +14,14 @@ export function useInView(options = {}) {
     const el = ref.current;
     if (!el) return undefined;
 
-    // Prefer earlier, smoother reveals on shorter viewports
+    // Already in view on mount (above-the-fold / fast scroll)
+    const rect = el.getBoundingClientRect();
+    const vh = window.innerHeight || 0;
+    if (rect.top < vh * 1.05 && rect.bottom > 0) {
+      setVisible(true);
+      if (once) return undefined;
+    }
+
     const obs = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

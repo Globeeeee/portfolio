@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const MIN_MS = 1600;
+const MIN_MS = 900;
 
 /** Drives the single HTML #boot-splash — no second overlay. */
 export default function SplashLoader() {

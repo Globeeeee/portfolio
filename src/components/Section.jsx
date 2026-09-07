@@ -24,7 +24,7 @@ export default function Section({ id, title, children, intro }) {
             </p>
           )}
         </div>
-        <div className="section-reveal-item mt-9 min-w-0 sm:mt-11" style={{ "--reveal-delay": "120ms" }}>
+        <div className="section-reveal-item mt-9 min-w-0 sm:mt-11" style={{ "--reveal-delay": "40ms" }}>
           {children}
         </div>
       </div>

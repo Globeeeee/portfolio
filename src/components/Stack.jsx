@@ -3,7 +3,7 @@ import { stack } from "../data/content";
 import { useInView } from "../hooks/useInView";
 
 function StackCard({ row, index }) {
-  const [ref, visible] = useInView({ threshold: 0.12 });
+  const [ref, visible] = useInView({ threshold: 0.05 });
 
   return (
     <div
@@ -12,7 +12,7 @@ function StackCard({ row, index }) {
         visible ? "is-visible" : ""
       }`}
       style={{
-        "--reveal-delay": `${index * 55}ms`,
+        "--reveal-delay": `${index * 25}ms`,
         "--stack-accent": row.accent,
         "--stack-soft": row.accentSoft,
       }}

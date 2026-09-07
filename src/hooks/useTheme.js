@@ -5,9 +5,9 @@ function getInitialTheme() {
     const stored = localStorage.getItem("theme");
     if (stored === "dark" || stored === "light") return stored;
   } catch {
-    // localStorage unavailable — fall through to system preference
+    // localStorage unavailable — fall through to default
   }
-  return "light";
+  return "dark";
 }
 
 export function useTheme() {
