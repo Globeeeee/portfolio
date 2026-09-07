@@ -50,7 +50,7 @@ export default function Experience() {
     <Section
       id="experience"
       title="Experience"
-      intro="Roles where the product left the laptop and shipped to phones in people’s hands."
+      intro="Production roles across Flutter and React Native — from feature delivery to store release."
     >
       <ol className="exp-list space-y-8 sm:space-y-10">
         {experience.map((role, index) => (

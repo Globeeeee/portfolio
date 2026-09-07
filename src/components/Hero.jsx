@@ -87,18 +87,20 @@ function HeroPhones() {
           offsetX="-50%"
         />
       </div>
-      <div className="hero-platform relative z-10 mx-auto mt-2 flex w-fit max-w-full items-center gap-2.5 rounded-full border border-[var(--line)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-dim)] sm:mt-2.5 sm:text-[12px]">
-        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-live)]" aria-hidden="true" />
-        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-          <AppleIcon size={13} />
-          iOS
+      <div className="hero-platform" aria-label="Ships to iOS and Android">
+        <span className="hero-platform-live">
+          <span className="hero-platform-live-dot" aria-hidden="true" />
+          Ships to
         </span>
-        <span className="text-[var(--text-faint)]" aria-hidden="true">
-          ·
-        </span>
-        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-          <AndroidIcon size={13} />
-          Android
+        <span className="hero-platform-chips">
+          <span className="hero-platform-chip is-ios">
+            <AppleIcon size={14} />
+            iOS
+          </span>
+          <span className="hero-platform-chip is-android">
+            <AndroidIcon size={14} />
+            Android
+          </span>
         </span>
       </div>
     </div>
@@ -132,10 +134,12 @@ export default function Hero() {
 
           <div className="animate-rise animate-rise-delay-3 mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
             <a
-              href={`mailto:${profile.email}`}
+              href={profile.emailHref}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center justify-center rounded-md bg-[var(--accent)] px-5 py-2.5 text-[14px] font-semibold text-[var(--accent-ink)] transition hover:opacity-90 sm:text-[15px]"
             >
-              Start a conversation
+              Send a brief
             </a>
             <a
               href="#projects"

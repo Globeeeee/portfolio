@@ -13,7 +13,7 @@ export default function Footer() {
               <span className="site-footer-dot">.</span>
             </a>
             <p className="site-footer-tagline">
-              Shipping production mobile apps for iOS &amp; Android.
+              Production mobile apps for iOS &amp; Android — from brief to store release.
             </p>
             <p className="site-footer-place">
               <span className="site-footer-place-dot" aria-hidden="true" />
@@ -22,11 +22,23 @@ export default function Footer() {
           </div>
 
           <div className="site-footer-cta">
-            <a href={`mailto:${profile.email}`} className="site-footer-primary">
-              Start a conversation
+            <a
+              href={profile.emailHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="site-footer-primary"
+            >
+              Send a brief
             </a>
             <div className="site-footer-socials" aria-label="Social links">
-              <a href={`mailto:${profile.email}`} className="site-footer-social" aria-label="Email" title="Email">
+              <a
+                href={profile.emailHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="site-footer-social"
+                aria-label="Email"
+                title="Email"
+              >
                 <MailIcon size={17} />
               </a>
               <a

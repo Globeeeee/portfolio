@@ -153,7 +153,7 @@ export default function Projects() {
     <Section
       id="projects"
       title="Selected work"
-      intro="Production mobile apps across memoir, community, workforce, and healthcare — built for phones first, shipped to the stores."
+      intro="Live products across memoir, community, workforce, and healthcare — phones first, shipped to the stores."
     >
       <ul className="grid gap-5 sm:gap-6">
         {projects.map((project, index) => (

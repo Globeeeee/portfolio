@@ -42,7 +42,7 @@ export default function Stack() {
     <Section
       id="stack"
       title="Stack"
-      intro="What I reach for to design, build, and ship production mobile products — grouped by how I actually use them."
+      intro="The tools behind the products above — grouped by how they show up in real shipping work."
     >
       <dl className="stack-layout">
         {featured.map((row, index) => (

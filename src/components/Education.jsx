@@ -28,7 +28,7 @@ export default function Education() {
     <Section
       id="education"
       title="Background"
-      intro="Formal education, certifications, and competition experience that sit behind the shipping work."
+      intro="Education, certifications, and competitions behind the shipping record above."
     >
       <div className="bg-layout">
         <div className="info-panel edu-panel">

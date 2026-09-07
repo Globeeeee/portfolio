@@ -22,8 +22,8 @@ export default function About() {
   return (
     <Section
       id="about"
-      title="How I build for mobile"
-      intro="I focus on the parts of mobile that users feel and teams inherit: smooth UI under load, sync that survives bad networks, and architectures that stay editable six months later."
+      title="Built for phones people actually use"
+      intro="Smooth UI under load, sync that survives bad networks, and architectures teams can still change six months later."
     >
       <div className="grid min-w-0 gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
         <div className="min-w-0">

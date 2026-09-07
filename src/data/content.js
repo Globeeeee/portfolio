@@ -2,31 +2,35 @@
 
 export const profile = {
   name: "Muhammad Qasim",
-  role: "Senior Flutter & Mobile Developer",
+  role: "Flutter & Mobile Developer",
   location: "Lahore, Pakistan",
   timezone: "UTC+5",
   email: "qasimmushtaq223@gmail.com",
+  /** Opens Gmail compose in the browser (not the OS mail app). */
+  emailHref:
+    "https://mail.google.com/mail/?view=cm&fs=1&to=qasimmushtaq223@gmail.com&su=" +
+    encodeURIComponent("Role / project brief for Qasim"),
   phone: "+92 339 404 6948",
   phoneHref: "+923394046948",
   linkedin: "https://www.linkedin.com/in/muhammad-qasim--/",
   tagline:
-    "I design and ship production mobile apps — Flutter, React Native, and the systems that keep them reliable in the wild.",
+    "Production Flutter & React Native apps — AI pipelines, offline-first sync, and store releases your users can rely on.",
   lede:
-    "Senior Flutter & React Native engineer with 3+ years delivering iOS and Android products from first commit to App Store and Google Play. Currently leading two live apps at Devno Sol: an AI memoir product spanning five providers, and a real-time community app for a major sailing event series.",
-  status: "Open to work · Recruiters welcome",
+    "Flutter & React Native engineer with 3+ years delivering iOS and Android products from first commit to App Store and Google Play. Currently leading two live apps at Devno Sol: an AI memoir product spanning five providers, and a real-time community app for a major sailing event series.",
+  status: "Open to opportunities · Recruiters welcome",
 };
 
 export const stats = [
   { n: "3+", l: "years shipping production mobile apps" },
   { n: "10+", l: "apps live on App Store & Google Play" },
-  { n: "40%", l: "task-completion lift at Easy Personeel" },
-  { n: "30%", l: "crash-rate reduction at Devno Sol" },
+  { n: "40%", l: "faster task completion for field teams" },
+  { n: "30%", l: "fewer crashes on live products" },
 ];
 
 export const about = {
   paragraphs: [
-    `Most of my work sits where the mobile UI meets long-running systems — AI jobs, offline sync, real-time feeds — and the experience still has to feel instant on a phone. At Devno Sol I coordinate five AI providers inside one Flutter client: text, image, video, voice cloning, and live transcription. The hard part is never calling an API; it is keeping the interface responsive while each pipeline fails, retries, and resolves on its own timeline.`,
-    `I build with Clean Architecture and feature-based MVVM so large Flutter codebases stay changeable. I favor offline-first data layers, careful background work, and cross-platform delivery in Flutter and React Native through store release — not demos. I partner closely with backend and DevOps on AWS and GCP so the mobile app is never the fragile link in the pipeline.`,
+    `The work that matters sits where the mobile UI meets long-running systems — AI jobs, offline sync, real-time feeds — and the experience still has to feel instant on a phone. At Devno Sol that means coordinating five AI providers inside one Flutter client: text, image, video, voice cloning, and live transcription, with a UI that stays responsive while each pipeline fails, retries, and resolves on its own timeline.`,
+    `Apps are built with Clean Architecture and feature-based MVVM so large Flutter codebases stay changeable after launch. Offline-first data layers, careful background work, and cross-platform delivery in Flutter and React Native go through store release — not demos. Backend and DevOps partnerships on AWS and GCP keep the mobile app from becoming the fragile link in the pipeline.`,
   ],
   quote: {
     text: `When work outlives the screen that started it — uploads, scheduled jobs, webhooks — the UI is the wrong place to enforce a business rule. It is a rendering layer, not a source of truth.`,
@@ -36,7 +40,7 @@ export const about = {
 
 export const experience = [
   {
-    title: "Senior Flutter Developer",
+    title: "Flutter Developer",
     org: "Devno Sol",
     location: "Lahore",
     dates: "Feb 2026 — Present",
@@ -207,7 +211,7 @@ export const projects = [
 export const stack = [
   {
     key: "Mobile",
-    blurb: "Day-to-day craft — shipping apps people hold in their hands.",
+    blurb: "What ships to phones — Flutter, React Native, iOS, and Android.",
     featured: true,
     accent: "#e03a28",
     accentSoft: "#ffe8e4",
@@ -215,7 +219,7 @@ export const stack = [
   },
   {
     key: "Architecture",
-    blurb: "Patterns that keep large codebases changeable.",
+    blurb: "Patterns that keep large apps changeable after launch.",
     accent: "#0f766e",
     accentSoft: "#d8f3ef",
     items: ["Clean Architecture", "MVVM", "Riverpod", "Provider", "Bloc", "Offline-first sync", "RBAC"],
@@ -236,14 +240,14 @@ export const stack = [
   },
   {
     key: "Real-time",
-    blurb: "Live feeds, chat, and sync that survives flaky networks.",
+    blurb: "Live feeds, chat, and sync that survive flaky networks.",
     accent: "#1d4ed8",
     accentSoft: "#dbeafe",
     items: ["REST · Dio", "Socket.IO", "WebSockets", "NATS JetStream"],
   },
   {
     key: "Cloud / DevOps",
-    blurb: "Ship with the same pipelines the backend team trusts.",
+    blurb: "The same pipelines backend teams already trust.",
     accent: "#0e7490",
     accentSoft: "#cffafe",
     items: ["AWS (ECS, RDS, S3)", "GCP (k3s, ArgoCD)", "Docker", "Kubernetes", "Terraform", "GitHub Actions", "Fastlane"],

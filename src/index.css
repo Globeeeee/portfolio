@@ -270,7 +270,16 @@ body {
 
   .hero-platform {
     margin-top: 0.35rem;
-    padding-block: 0.3rem;
+    padding: 0.25rem 0.3rem 0.25rem 0.65rem;
+    gap: 0.4rem;
+  }
+
+  .hero-platform-live {
+    font-size: 9px;
+  }
+
+  .hero-platform-chip {
+    padding: 0.28rem 0.55rem;
     font-size: 10px;
   }
 
@@ -476,9 +485,115 @@ body {
 }
 
 .hero-platform {
-  animation: rise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
-  background: var(--bg-elevated);
+  position: relative;
+  z-index: 10;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.55rem;
+  margin-inline: auto;
+  margin-top: 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--status-live) 22%, var(--line));
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--status-live) 8%, var(--bg-elevated)),
+      var(--bg-elevated) 55%
+    );
   box-shadow: var(--panel-shadow);
+  padding: 0.3rem 0.35rem 0.3rem 0.75rem;
+  animation: rise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+
+:root.dark .hero-platform {
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--status-live) 10%, transparent),
+      var(--bg-elevated) 60%
+    );
+}
+
+.hero-platform-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--status-live);
+  white-space: nowrap;
+}
+
+.hero-platform-live-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--status-live);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-live) 18%, transparent);
+  animation: statusPulse 2.2s ease-out infinite;
+}
+
+.hero-platform-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.hero-platform-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg-elevated) 88%, white);
+  padding: 0.35rem 0.7rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  white-space: nowrap;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+:root.dark .hero-platform-chip {
+  background: color-mix(in srgb, var(--bg) 55%, var(--bg-elevated));
+}
+
+.hero-platform-chip svg {
+  opacity: 0.9;
+}
+
+.hero-platform-chip.is-ios:hover {
+  border-color: color-mix(in srgb, var(--text) 28%, var(--line));
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.hero-platform-chip.is-android:hover {
+  border-color: color-mix(in srgb, var(--status-live) 40%, var(--line));
+  color: var(--status-live);
+  transform: translateY(-1px);
+}
+
+@media (min-width: 640px) {
+  .hero-platform {
+    margin-top: 0.75rem;
+    gap: 0.65rem;
+    padding: 0.35rem 0.4rem 0.35rem 0.85rem;
+  }
+
+  .hero-platform-live {
+    font-size: 11px;
+  }
+
+  .hero-platform-chip {
+    font-size: 12px;
+    padding: 0.4rem 0.8rem;
+  }
 }
 
 /* —— Project phone cards —— */
@@ -762,9 +877,15 @@ body {
   margin: 0.9rem 0 0;
   font-size: clamp(1.45rem, 3.4vw, 2rem);
   font-weight: 750;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
   color: var(--text);
+}
+
+.contact-hero-dot {
+  margin-left: 0.14em;
+  color: var(--accent);
+  letter-spacing: 0;
 }
 
 .contact-hero-text {
