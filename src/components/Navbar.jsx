@@ -22,8 +22,8 @@ export default function Navbar({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--nav-bg)] backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4 md:px-8">
+    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--nav-bg)] shadow-[0_1px_0_rgba(16,24,40,0.03)] backdrop-blur-xl">
+      <div className="mx-auto flex site-shell items-center justify-between gap-3 py-3.5 sm:gap-4 sm:py-4">
         <a href="#top" className="font-display shrink-0 text-[1.05rem] font-semibold tracking-tight text-[var(--text)]">
           {profile.name.split(" ").slice(-1)[0]}
           <span className="text-[var(--accent)]">.</span>

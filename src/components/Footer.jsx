@@ -1,52 +1,78 @@
-import { profile } from "../data/content";
+import { navLinks, profile } from "../data/content";
+import { ArrowUpIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from "./icons";
 
 export default function Footer() {
   return (
-    <footer id="contact" className="scroll-mt-20">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 md:px-8 md:py-24">
-        <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--text-faint)] sm:text-[13px]">
-          Contact
-        </p>
-        <h2 className="font-display mt-4 max-w-2xl text-[clamp(1.75rem,6vw,3.4rem)] font-bold leading-[1.05] tracking-tight">
-          Got a product that needs to ship?
-        </h2>
-        <p className="mt-5 max-w-lg text-[1rem] leading-relaxed text-[var(--text-dim)] sm:text-[1.05rem]">
-          I&apos;m open to senior mobile roles and focused freelance builds. Recruiters welcome —
-          send context, not a cold blast.
-        </p>
+    <footer className="site-footer" data-footer>
+      <div className="site-footer-glow" aria-hidden="true" />
+      <div className="site-footer-inner">
+        <div className="site-footer-top">
+          <div className="site-footer-brand">
+            <a href="#top" className="site-footer-logo font-display">
+              {profile.name.split(" ").slice(-1)[0]}
+              <span className="site-footer-dot">.</span>
+            </a>
+            <p className="site-footer-tagline">
+              Shipping production mobile apps for iOS &amp; Android.
+            </p>
+            <p className="site-footer-place">
+              <span className="site-footer-place-dot" aria-hidden="true" />
+              {profile.location} · {profile.timezone}
+            </p>
+          </div>
 
-        <div className="mt-8 flex flex-wrap gap-3 sm:mt-10">
-          <a
-            href={`mailto:${profile.email}`}
-            className="inline-flex max-w-full min-h-11 items-center justify-center break-all rounded-md bg-[var(--accent)] px-4 py-2.5 text-[14px] font-semibold text-[var(--accent-ink)] transition hover:opacity-90 sm:px-5 sm:text-[15px]"
-          >
-            {profile.email}
-          </a>
-          <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center rounded-md border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 text-[14px] font-medium transition hover:border-[var(--accent)] sm:px-5 sm:text-[15px]"
-          >
-            LinkedIn
-          </a>
-          <a
-            href={`tel:${profile.phoneHref}`}
-            className="inline-flex min-h-11 items-center justify-center rounded-md border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 text-[14px] font-medium transition hover:border-[var(--accent)] sm:px-5 sm:text-[15px]"
-          >
-            {profile.phone}
-          </a>
+          <div className="site-footer-cta">
+            <a href={`mailto:${profile.email}`} className="site-footer-primary">
+              Start a conversation
+            </a>
+            <div className="site-footer-socials" aria-label="Social links">
+              <a href={`mailto:${profile.email}`} className="site-footer-social" aria-label="Email" title="Email">
+                <MailIcon size={17} />
+              </a>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="site-footer-social"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+              >
+                <LinkedInIcon size={16} />
+              </a>
+              <a
+                href={`https://wa.me/${profile.phoneHref.replace("+", "")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="site-footer-social"
+                aria-label="WhatsApp"
+                title="WhatsApp"
+              >
+                <WhatsAppIcon size={17} />
+              </a>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div className="border-t border-[var(--line)]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-[13px] text-[var(--text-faint)] sm:flex-row sm:items-center sm:justify-between sm:px-6 md:px-8">
-          <span>
-            © {new Date().getFullYear()} {profile.name}
-          </span>
-          <span>
-            {profile.location} · {profile.timezone}
-          </span>
+        <div className="site-footer-divider" aria-hidden="true" />
+
+        <div className="site-footer-bottom">
+          <nav className="site-footer-nav" aria-label="Footer">
+            {navLinks.map((link) => (
+              <a key={link.href} href={link.href} className="site-footer-link">
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="site-footer-end">
+            <p className="site-footer-copy">
+              © {new Date().getFullYear()} {profile.name}
+            </p>
+            <a href="#top" className="site-footer-top-link">
+              Back to top
+              <ArrowUpIcon size={14} />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

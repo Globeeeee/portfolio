@@ -1,28 +1,77 @@
-import { useEffect, useRef, useState } from "react";
+import { useInView } from "../hooks/useInView";
 import Section from "./Section";
 import { projects } from "../data/content";
 
-function useInView() {
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
+function PlatformChips({ platform }) {
+  if (!platform) return null;
+  const parts = platform.split("·").map((p) => p.trim()).filter(Boolean);
+  return (
+    <span className="mt-1.5 flex flex-wrap items-center justify-center gap-1.5 md:justify-start">
+      {parts.map((part) => (
+        <span
+          key={part}
+          className="rounded-md border border-[var(--line)] bg-[var(--surface)] px-2 py-0.5 text-[11px] font-semibold tracking-wide text-[var(--text-dim)]"
+        >
+          {part}
+        </span>
+      ))}
+    </span>
+  );
+}
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.16, rootMargin: "0px 0px -30px 0px" },
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
+function ProjectPhone({ project, index }) {
+  const shortName = project.name.split("—")[0].trim();
 
-  return [ref, visible];
+  return (
+    <div
+      className="project-phone"
+      style={{
+        "--phone-accent": project.accent,
+        "--phone-soft": project.accentSoft,
+      }}
+    >
+      <div className="project-phone-bezel">
+        <div className="project-phone-island" aria-hidden="true" />
+        <div className="project-phone-screen">
+          <div className="project-phone-status" aria-hidden="true">
+            <span>9:41</span>
+            <span className="project-phone-signal">
+              <i />
+              <i />
+              <i />
+            </span>
+          </div>
+          <div
+            className="project-phone-hero"
+            style={{
+              background: `radial-gradient(circle at 30% 20%, #fff8 0%, transparent 45%), linear-gradient(160deg, ${project.accentSoft}, color-mix(in srgb, ${project.accent} 26%, ${project.accentSoft}))`,
+            }}
+          >
+            <img
+              src={project.icon}
+              alt={`${project.name} app icon`}
+              loading="lazy"
+              decoding="async"
+              className={`project-phone-icon${project.iconFit === "contain" ? " is-contain" : ""}`}
+              style={{ animationDelay: `${index * 0.25}s` }}
+            />
+          </div>
+          <div className="project-phone-body">
+            <p className="project-phone-label">{shortName}</p>
+            <div className="project-phone-bars" aria-hidden="true">
+              <span style={{ width: "86%", background: project.accent }} />
+              <span style={{ width: "62%", background: `${project.accent}55` }} />
+            </div>
+            <div className="project-phone-cta" style={{ background: project.accent }}>
+              Open
+            </div>
+          </div>
+          <div className="project-phone-home" aria-hidden="true" />
+        </div>
+      </div>
+      <div className="project-phone-glow" aria-hidden="true" style={{ background: project.accent }} />
+    </div>
+  );
 }
 
 function ProjectCard({ project, index }) {
@@ -44,25 +93,12 @@ function ProjectCard({ project, index }) {
     >
       <RowTag
         {...rowProps}
-        className={`project-card group grid min-w-0 items-center gap-5 rounded-2xl border border-[var(--line)] p-4 sm:gap-6 sm:p-5 md:grid-cols-[200px_minmax(0,1fr)] md:gap-7 md:p-6 lg:grid-cols-[220px_minmax(0,1fr)] ${
+        className={`project-card group grid min-w-0 items-center gap-5 rounded-2xl border border-[var(--line)] p-4 sm:gap-6 sm:p-5 md:grid-cols-[150px_minmax(0,1fr)] md:gap-8 md:p-6 lg:grid-cols-[170px_minmax(0,1fr)] ${
           project.link ? "cursor-pointer" : ""
         }`}
       >
-        <div
-          className="icon-stage relative mx-auto flex aspect-square w-full max-w-[200px] items-center justify-center overflow-hidden rounded-2xl md:max-w-none"
-          style={{
-            background: `radial-gradient(circle at 30% 25%, #fff9 0%, transparent 42%), linear-gradient(145deg, ${project.accentSoft}, color-mix(in srgb, ${project.accent} 16%, ${project.accentSoft}))`,
-          }}
-        >
-          <div className="icon-orbit" aria-hidden="true" style={{ borderColor: `${project.accent}40` }} />
-          <img
-            src={project.icon}
-            alt={`${project.name} app icon`}
-            loading="lazy"
-            decoding="async"
-            className="project-icon relative z-10 h-[52%] w-[52%] rounded-[22%] object-cover shadow-[0_16px_34px_rgba(11,21,38,0.2)]"
-            style={{ animationDelay: `${index * 0.3}s` }}
-          />
+        <div className="project-phone-wrap mx-auto w-full max-w-[130px] md:max-w-none">
+          <ProjectPhone project={project} index={index} />
         </div>
 
         <div className="min-w-0 text-center md:text-left">
@@ -79,6 +115,7 @@ function ProjectCard({ project, index }) {
             </span>
           </div>
           <p className="mt-1 text-[13px] text-[var(--text-faint)]">{project.org}</p>
+          <PlatformChips platform={project.platform} />
           <p className="mt-3 text-[15px] leading-relaxed text-[var(--text-dim)]">{project.description}</p>
           <div className="mt-4 flex flex-wrap justify-center gap-2 md:justify-start">
             {project.tags.map((tag) => (
@@ -102,7 +139,7 @@ function ProjectCard({ project, index }) {
             ) : project.badgeType === "live" ? (
               <span className="text-[var(--text-faint)]">Shipped · details on request</span>
             ) : (
-              <span className="text-[var(--text-faint)]">Coming soon</span>
+              <span className="text-[var(--text-faint)]">In progress</span>
             )}
           </div>
         </div>
@@ -116,9 +153,9 @@ export default function Projects() {
     <Section
       id="projects"
       title="Selected work"
-      intro="Production apps across memoir, social, workforce, and healthcare — shown with generic product icons."
+      intro="Production mobile apps across memoir, community, workforce, and healthcare — built for phones first, shipped to the stores."
     >
-      <ul className="grid gap-4 sm:gap-5">
+      <ul className="grid gap-5 sm:gap-6">
         {projects.map((project, index) => (
           <ProjectCard key={project.name} project={project} index={index} />
         ))}
