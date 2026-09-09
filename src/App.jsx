@@ -15,7 +15,7 @@ export default function App() {
   const { theme, toggle } = useTheme();
 
   return (
-    <div className="page-atmosphere relative z-10 w-full min-h-screen font-sans text-[var(--text)] antialiased">
+    <div className="page-atmosphere relative z-10 w-full min-h-screen font-sans text-(--text) antialiased">
       <SplashLoader />
       <div className="grain" aria-hidden="true" />
       <div className="relative z-10">
