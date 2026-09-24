@@ -16,7 +16,7 @@ export const profile = {
   tagline:
     "Production Flutter & React Native apps — AI pipelines, offline-first sync, and store releases your users can rely on.",
   lede:
-    "Flutter & React Native engineer with 3+ years delivering iOS and Android products from first commit to App Store and Google Play. Currently leading two live apps at Devno Sol: an AI memoir product spanning five providers, and a real-time community app for a major sailing event series.",
+    "Flutter & React Native engineer with 3+ years delivering iOS and Android products from first commit to App Store and Google Play. Currently at Devno Sol building QC Advanced, a quality-control app for field inspections, alongside two live products: an AI memoir app spanning five providers, and a real-time community app for a sailing event series.",
   status: "Open to opportunities · Recruiters welcome",
 };
 
@@ -46,6 +46,7 @@ export const experience = [
     dates: "Feb 2026 — Present",
     current: true,
     bullets: [
+      "Building QC Advanced, a React Native quality-control app for iOS and Android: inspection templates, scored checklists, site reports, role-based access, realtime chat, and Stripe billing.",
       "Lead Flutter development for an AI memoir app on iOS and Android: voice-to-chapter creation, AI illustration, life-scene video, PDF export, family sharing, and Stripe subscriptions.",
       "Integrated five AI capabilities across three providers — xAI Grok (text & image), xAI Grok Video, Resemble.ai (voice cloning), and AWS Transcribe — with async job polling and subscription-tier gating.",
       "Lead React Native development for a real-time sailing-event community app: live chat, event feed, Mapbox maps, media upload, and Firebase push notifications on TanStack Query and Zustand.",
@@ -102,6 +103,21 @@ export const experience = [
 ];
 
 export const projects = [
+  {
+    name: "QC Advanced",
+    badge: "In development",
+    badgeType: "muted",
+    platform: "iOS · Android",
+    description:
+      "Quality-control app for field inspections: scored checklists, site locations, reports, role-based access, realtime chat, and Stripe subscriptions. Expo and TypeScript on iOS and Android.",
+    tags: ["React Native", "Expo", "TypeScript", "Stripe"],
+    org: "Devno Sol",
+    icon: "/projects/qc-advanced-app.png",
+    accent: "#1d4ed8",
+    accentSoft: "#dbeafe",
+    link: null,
+    linkLabel: null,
+  },
   {
     name: "Memoir",
     badge: "Live · App Store",
