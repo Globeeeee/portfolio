@@ -12,8 +12,10 @@ export const caseStudies = [
     summary:
       "An app that turns spoken memories into written, illustrated and narrated chapters, then collects them into a book for the family.",
     contribution:
-      "Main engineer, leading the Flutter app.",
-    outcome: "Live on both stores.",
+      "Main engineer, leading the Flutter app, including the feature that turns a photo into a short video.",
+    how: "People speak, type or photograph an old page. AI writes and illustrates the chapter, and their own cloned voice can read it back.",
+    hardest: "Joining speech, writing, pictures and voice in one app that still feels simple to older people.",
+    outcome: "Live on both stores, with paid subscriptions.",
     tech: ["Flutter", "Dart", "Hosted AI models"],
     links: [
       { label: "App Store", href: "https://apps.apple.com/us/app/lifescribe-ai/id6748668258" },
@@ -33,6 +35,7 @@ export const caseStudies = [
     summary:
       "The patient app for a hospital in Lahore. Patients book appointments, open their lab reports and prescriptions, and ask an AI assistant about doctors, prices and services.",
     contribution: "I led the project, from the app itself to its AI assistant.",
+    how: "The app searches the hospital's own content first. Gemini writes an answer from it, and code checks the facts before the patient sees them.",
     hardest: "Making sure the assistant never invents a doctor, a price or a phone number.",
     outcome: "Live on both stores. The rebuilt app was released as version 2.0.",
     tech: ["Flutter", "Riverpod", "Gemini", "REST APIs", "Firebase"],
@@ -81,11 +84,12 @@ export const caseStudies = [
     slug: "devmentor-ai",
     name: "DevMentor AI",
     category: "AI engineering tutor",
-    status: "Live on the web",
+    status: "Live on the web, a working personal project",
     summary: "A personal AI tutor that finds your level, teaches AI engineering over 100 days, reviews your code and keeps your scores.",
-    contribution: "A personal project, from the prompts and the Python server to the website and its tests.",
+    contribution: "I designed and built it, from the prompts and the Python server to the website and its tests.",
+    how: "The AI model suggests a score, a schema checks it, and ordinary code applies the rules. The engine runs as a Python server, or in TypeScript inside the browser.",
     hardest: "Getting scores from a language model that are always complete, valid and safe to save.",
-    outcome: "Live. Anyone can use it in a browser with their own Gemini, DeepSeek or OpenAI key.",
+    outcome: "A working app that anyone can open and use with their own Gemini, DeepSeek or OpenAI key. It is not a commercial product.",
     tech: ["Python", "FastAPI", "Pydantic", "React", "TypeScript", "OpenAI SDK", "Playwright"],
     links: [{ label: "Open the app", href: "https://devmentor-ai-app.vercel.app/" }],
     screens: ["devmentor-today", "devmentor-roadmap", "devmentor-practice"],
@@ -119,10 +123,11 @@ export const caseStudies = [
     ],
     challenges: [
       { problem: "Models sometimes return broken or incomplete JSON.", solution: "The answer is validated. If it fails, the model sees the exact error and gets one chance to correct it. If that fails too, the chat is kept and nothing is saved." },
-      { problem: "Free AI models are often busy or over their limit.", solution: "The engine tries the next suitable model, and explains any remaining problem in a plain sentence." },
+      { problem: "A model might call a topic mastered too early.", solution: "The model only makes a suggestion. Code decides, and a topic counts as mastered only when the learner recalls it again in a later session." },
+      { problem: "Free AI models are often busy or over their limit.", solution: "The engine sets a busy model aside for five minutes, tries the next one, and explains any remaining problem in a plain sentence." },
       { problem: "The Python and TypeScript engines could slowly drift apart.", solution: "A test gives both the same cases and fails when their answers differ." },
     ],
-    results: ["Live on the web and free to try with your own AI key.", "I use it for my own study."],
+    results: ["A working app, live on the web and free to try with your own AI key.", "I use it for my own study."],
   },
   {
     slug: "yacht-week",
@@ -133,6 +138,8 @@ export const caseStudies = [
       "The official Yacht Week app. Guests use it for their itinerary, event feed, yacht crew and chat.",
     contribution:
       "I lead the React Native app.",
+    how: "One React Native app in TypeScript, for both iOS and Android.",
+    hardest: "Keeping the whole week in one place: the plan, the news, the people and the chat.",
     outcome: "Live on both stores as the official Yacht Week app.",
     tech: ["React Native", "TypeScript"],
     links: [
@@ -154,6 +161,7 @@ export const caseStudies = [
       "An app in Urdu and English for buying stationery: plan purchases, share lists and record prices, with or without a connection.",
     contribution:
       "I led the Flutter app, from its structure to offline sync.",
+    how: "Screens read from a database on the phone. Changes wait in a queue and reach the server when the connection returns.",
     hardest: "Keeping a shared list correct when two people edit it and one is offline.",
     outcome: "In development. Offline lists and sync are built, but it is not released yet.",
     tech: ["Flutter", "Riverpod", "Freezed", "SQLite", "Socket.IO", "PostgreSQL"],

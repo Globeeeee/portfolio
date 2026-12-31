@@ -64,21 +64,6 @@ export const skills = [
   },
 ];
 
-export const exploring = {
-  intro:
-    "These are areas I am studying now. I list them apart from my production skills so it is clear which is which.",
-  groups: [
-    { level: "Practising by building", topics: ["Python", "FastAPI", "Pydantic", "LLM applications"] },
-    { level: "Studying, early stage", topics: ["Machine learning fundamentals", "AI system architecture"] },
-  ],
-  project: {
-    name: "DevMentor AI",
-    label: "How I practise",
-    description:
-      "I built this AI engineering tutor to study with. Building it taught me FastAPI, Pydantic and how to check what a model returns.",
-  },
-};
-
 export const experience = [
   {
     title: "Senior Mobile Application Developer",

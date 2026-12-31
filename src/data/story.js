@@ -44,7 +44,7 @@ export const slides = [
     when: "2024 to 2025",
     title: "Easy Personeel",
     kind: "Workforce app",
-    text: "Cleaning teams are spread across many buildings, so it is hard to know who is where. With Easy Personeel, workers check in by location, see their tasks, and request supplies or a container. Supervisors follow the hours and the work as it happens.",
+    text: "Cleaning teams are spread across many buildings, so it is hard to know who is where. With Easy Personeel, workers check in by location and see the day's tasks. Supervisors assign the work, request containers and follow progress as it happens.",
     ending: "One app, from the first check-in to the last task.",
     drawing: "An office building with a few lit windows, and a phone showing a location check-in",
   },

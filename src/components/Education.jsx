@@ -5,9 +5,9 @@ function CertificationList({ items }) {
   return (
     <ul className="divide-y divide-line">
       {items.map((c) => (
-        <li key={c.title} className="py-3">
-          <p>{c.title}</p>
-          <p className="text-sm text-muted">
+        <li key={c.title} className="py-4">
+          <p className="text-lg leading-snug">{c.title}</p>
+          <p className="mt-0.5 text-muted">
             {c.org}, {c.year}
           </p>
         </li>
@@ -23,30 +23,30 @@ export default function Education() {
         <h3 className="display max-w-4xl text-3xl leading-tight sm:text-4xl">{award.title}</h3>
         <p className="mt-3 text-lg text-muted">{award.detail}</p>
       </div>
-      <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-x-10 gap-y-14 sm:grid-cols-2 xl:grid-cols-3">
         <div>
-      <h3 className="text-lg font-semibold">{education.degree}</h3>
-      <p className="mt-1">
+      <h3 className="text-xl font-semibold">{education.degree}</h3>
+      <p className="mt-3 text-lg leading-relaxed">
         {education.school}
         <span className="text-muted">, {education.dates}</span>
       </p>
-      <p className="mt-1 text-muted">
+      <p className="mt-1 text-lg leading-relaxed text-muted">
         CGPA {education.gpa}. {education.honours}.
       </p>
         </div>
         <div>
-          <h3 className="text-lg font-semibold">Other achievements</h3>
+          <h3 className="text-xl font-semibold">Other achievements</h3>
           <ul className="mt-2 divide-y divide-line">
             {achievements.map((a) => (
-              <li key={a.title} className="py-3">
-                <p>{a.title}</p>
-                <p className="text-sm text-muted">{a.detail}</p>
+              <li key={a.title} className="py-4">
+                <p className="text-lg leading-snug">{a.title}</p>
+                <p className="mt-0.5 text-muted">{a.detail}</p>
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <h3 className="text-lg font-semibold">Certifications</h3>
+          <h3 className="text-xl font-semibold">Certifications</h3>
           <div className="mt-2">
             <CertificationList items={certifications.slice(0, 4)} />
           </div>

@@ -32,7 +32,8 @@ function Band({ study, index }) {
           <div className="mt-8">
             <dl className="facts">
               <Fact label="My role">{study.contribution}</Fact>
-              {study.hardest && <Fact label="Hardest part">{study.hardest}</Fact>}
+              <Fact label="How it works">{study.how}</Fact>
+              <Fact label="Challenge">{study.hardest}</Fact>
               <Fact label="Outcome">{study.outcome}</Fact>
               <Fact label="Built with">{study.tech.join(", ")}</Fact>
             </dl>

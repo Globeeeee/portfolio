@@ -820,6 +820,13 @@
     --drop: 3.25rem;
   }
 
+  @media (max-width: 40rem) {
+    .fan-devmentor-ai {
+      --drop: 2rem;
+      margin-top: 1.5rem;
+    }
+  }
+
   .fan-card {
     grid-area: 1 / 1;
     width: var(--card, min(15.5rem, 50%));

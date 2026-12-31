@@ -3,7 +3,6 @@ import AiWork from "../components/AiWork.jsx";
 import Contact from "../components/Contact.jsx";
 import Education from "../components/Education.jsx";
 import Experience from "../components/Experience.jsx";
-import Exploring from "../components/Exploring.jsx";
 import Hero from "../components/Hero.jsx";
 import MoreWork from "../components/MoreWork.jsx";
 import Section from "../components/Section.jsx";
@@ -26,7 +25,6 @@ export default function Home() {
       </Section>
       <Skills />
       <Experience />
-      <Exploring />
       <Education />
       <Contact />
     </>
