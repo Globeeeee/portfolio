@@ -1,32 +1,16 @@
-import { useInView } from "../hooks/useInView";
-
-export default function Section({ id, title, children, intro }) {
-  const [ref, visible] = useInView();
-
+/** Page section: heading beside the content on desktop, or above it when `wide`. */
+export default function Section({ id, title, intro, children, wide = false }) {
+  const headingId = `${id}-title`;
   return (
-    <section
-      id={id}
-      ref={ref}
-      className={`site-section section-reveal scroll-mt-20 border-b border-[var(--line)] py-14 sm:py-16 lg:py-20 ${
-        visible ? "is-visible" : ""
-      }`}
-    >
-      <div className="site-section-glow" aria-hidden="true" />
-      <div className="relative mx-auto site-shell">
-        <div className="section-reveal-item max-w-2xl" style={{ "--reveal-delay": "0ms" }}>
-          <h2 className="font-display text-[clamp(1.55rem,4vw,2.5rem)] font-bold tracking-tight text-[var(--text)]">
+    <section id={id} aria-labelledby={headingId} className="py-11 sm:py-14">
+      <div className={`wrap ${wide ? "" : "lg:grid lg:grid-cols-12 lg:gap-10"}`}>
+        <div className={wide ? "gap-16 lg:flex lg:items-end lg:justify-between" : "lg:col-span-3"}>
+          <h2 id={headingId} className="display text-3xl leading-tight sm:text-[2.5rem]">
             {title}
           </h2>
-          <div className="section-title-rule" aria-hidden="true" />
-          {intro && (
-            <p className="mt-4 text-[0.98rem] leading-relaxed text-[var(--text-dim)] sm:text-[1.05rem]">
-              {intro}
-            </p>
-          )}
+          {intro && <p className={`mt-4 max-w-xl text-lg leading-relaxed text-muted ${wide ? "lg:mt-0" : ""}`}>{intro}</p>}
         </div>
-        <div className="section-reveal-item mt-9 min-w-0 sm:mt-11" style={{ "--reveal-delay": "40ms" }}>
-          {children}
-        </div>
+        <div className={`mt-8 ${wide ? "" : "lg:col-span-9 lg:mt-1"}`}>{children}</div>
       </div>
     </section>
   );

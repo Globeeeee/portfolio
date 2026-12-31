@@ -1,60 +1,28 @@
-import Section from "./Section";
-import { experience } from "../data/content";
-import { useInView } from "../hooks/useInView";
-
-function ExperienceItem({ role, index }) {
-  const [ref, visible] = useInView({ threshold: 0.05 });
-
-  return (
-    <li
-      ref={ref}
-      className={`exp-reveal exp-item ${visible ? "is-visible" : ""}`}
-      style={{ "--reveal-delay": `${Math.min(index, 5) * 30}ms` }}
-    >
-      <div className="exp-rail" aria-hidden="true">
-        <span className={`exp-dot ${role.current ? "exp-dot-current" : ""}`} />
-      </div>
-
-      <div className="min-w-0 text-[13px] leading-relaxed text-[var(--text-faint)] sm:pt-0.5">
-        <div className="whitespace-normal font-medium text-[var(--text-dim)]">{role.dates}</div>
-        <div className="mt-1 break-words">{role.location}</div>
-        {role.current && (
-          <div className="mt-2 inline-flex exp-current-badge">
-            Current
-          </div>
-        )}
-      </div>
-
-      <div className="exp-body min-w-0">
-        <h3 className="font-display text-[1.25rem] font-semibold tracking-tight text-[var(--text)]">
-          {role.title}
-        </h3>
-        <p className="mt-1 text-[15px] text-[var(--text-dim)]">
-          <span className="font-semibold text-[var(--text)]">{role.org}</span>
-        </p>
-        <ul className="mt-4 space-y-2.5">
-          {role.bullets.map((b, i) => (
-            <li key={i} className="relative pl-4 text-[15px] leading-relaxed text-[var(--text-dim)]">
-              <span className="absolute left-0 top-[0.65em] h-1 w-1 rounded-sm bg-[var(--accent)]" aria-hidden="true" />
-              {b}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </li>
-  );
-}
+import { experience } from "../data/content.js";
+import Section from "./Section.jsx";
 
 export default function Experience() {
   return (
-    <Section
-      id="experience"
-      title="Experience"
-      intro="Production roles across Flutter and React Native — from feature delivery to store release."
-    >
-      <ol className="exp-list space-y-8 sm:space-y-10">
-        {experience.map((role, index) => (
-          <ExperienceItem key={`${role.org}-${role.dates}`} role={role} index={index} />
+    <Section id="experience" title="Experience" wide>
+      <ol className="border-t border-line">
+        {experience.map((job) => (
+          <li key={job.org + job.dates} className="grid gap-x-10 gap-y-4 border-b border-line py-8 last:border-0 last:pb-0 lg:grid-cols-12">
+            <p className="text-muted lg:col-span-2">{job.dates}</p>
+            <div className="lg:col-span-4">
+              <h3 className="display text-2xl leading-tight">{job.title}</h3>
+              <p className="mt-1">
+                {job.org}
+                <span className="text-muted">, {job.place}</span>
+              </p>
+            </div>
+            <ul className="space-y-2.5 lg:col-span-6">
+              {job.points.map((point) => (
+                <li key={point} className="relative pl-5 leading-relaxed text-muted before:absolute before:top-[0.7em] before:left-0 before:h-0.5 before:w-2.5 before:bg-accent">
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </li>
         ))}
       </ol>
     </Section>

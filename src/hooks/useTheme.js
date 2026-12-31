@@ -1,33 +1,20 @@
-import { useEffect, useState } from "react";
+import { useCallback } from "react";
 
-function getInitialTheme() {
-  try {
-    const stored = localStorage.getItem("theme");
-    if (stored === "dark" || stored === "light") return stored;
-  } catch {
-    // localStorage unavailable — fall through to default
-  }
-  return "dark";
-}
+const THEME_COLOR = { dark: "#0c0e13", light: "#f6f7fa" };
 
-export function useTheme() {
-  const [theme, setTheme] = useState(getInitialTheme);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
+/**
+ * The class on <html> is the only source of truth: an inline script in index.html
+ * sets it before first paint, and CSS shows the matching toggle icon.
+ */
+export function useToggleTheme() {
+  return useCallback(() => {
+    const dark = document.documentElement.classList.toggle("dark");
+    const theme = dark ? "dark" : "light";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLOR[theme]);
     try {
       localStorage.setItem("theme", theme);
     } catch {
-      // best-effort only
+      // Storage can be blocked; the theme still changes for this page.
     }
-  }, [theme]);
-
-  const toggle = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
-
-  return { theme, toggle };
+  }, []);
 }

@@ -1,61 +1,35 @@
-# Muhammad Qasim — Portfolio
+# Muhammad Qasim, portfolio
 
-A React + Tailwind CSS (v4) rebuild of the portfolio, replacing the old template at
-qasimmushtaq.netlify.app. Fully responsive (mobile, tablet, desktop), with a light/dark
-theme toggle that respects system preference by default.
+Source for https://qasimmushtaq.netlify.app, built with React 19, Vite and Tailwind CSS 4. There are no other runtime dependencies.
 
-## Stack
-
-- **React 19** + **Vite** — build tooling and dev server
-- **Tailwind CSS v4** (via `@tailwindcss/vite`) — styling
-- Zero other runtime dependencies
-
-## Editing content
-
-Everything text-based — your name, role, experience, projects, skills, education — lives in
-one file: `src/data/content.js`. Edit that file and the whole site updates; you shouldn't need
-to touch the components themselves for a content change.
-
-Components live in `src/components/`, one per section (`Hero`, `About`, `Experience`,
-`Projects`, `Stack`, `Education`, `Footer`, `Navbar`). Colors and fonts are defined as CSS
-variables in `src/index.css` (`--bg`, `--text`, `--accent`, etc.) — change them there to
-re-theme the whole site at once.
-
-## Running locally
+## Run it
 
 ```bash
 npm install
-npm run dev
+npm run dev      # development server
+npm run lint
+npm run build    # writes the finished site to dist/
+npm run preview  # serves dist/ locally
 ```
 
-Opens a dev server (usually http://localhost:5173) with hot reload.
+`npm run build` also pre-renders each page to static HTML and writes `404.html`, `sitemap.xml` and `robots.txt` (see `scripts/prerender.js`).
 
-## Building for production
+## Edit the content
 
-```bash
-npm run build
-```
+| To change | Edit |
+|---|---|
+| Profile, links, skills, experience, education | `src/data/content.js` |
+| Project cards and case studies | `src/data/caseStudies.js` |
+| Colours (neutrals plus accent, warm and fresh) and shared styles | `src/index.css` |
 
-Outputs a static site to `dist/`. Preview it locally with `npm run preview`.
+**Add a CV:** put the PDF in `public/` and set `profile.cv` in `content.js` to its path. The download buttons then appear.
 
-## Deploying to Netlify (replacing the old site)
+**Add project artwork:** save three tall store images as `<name>-800.webp` (800 x 1320) in `public/posters/` and list them in that project's `posters`. Flat app screens for the phone frames are 560 x 1213 WebP files in `public/screens/`.
 
-**Option A — drag and drop (fastest):**
-1. Run `npm run build` (or use the `dist/` folder already included in this delivery).
-2. Go to [app.netlify.com/drop](https://app.netlify.com/drop) and drag the `dist` folder in.
-3. Point your existing `qasimmushtaq.netlify.app` site at the new deploy (Netlify → Site
-   settings → you can also just drag-and-drop onto your existing site's "Deploys" tab to
-   replace it directly, keeping the same URL).
+**Change the hero slider:** edit `src/data/story.js`. The Urdu font file holds only the letters used on the site, so new Urdu words need a new subset.
 
-**Option B — connect a Git repo (recommended for future updates):**
-1. Push this project to a GitHub repo.
-2. In Netlify: Add new site → Import an existing project → pick the repo.
-3. Build command: `npm run build`. Publish directory: `dist`.
-4. Every future `git push` redeploys automatically.
+**Add a case study:** add an entry to `caseStudies.js`. Its page, metadata and sitemap entry are created by the build.
 
-## Notes
+## Deploy
 
-- The profile photo from the old site wasn't carried over (kept the design photo-free and
-  typographic instead) — drop an image into `public/img/` and reference it from
-  `src/components/Hero.jsx` if you'd like your photo back in.
-- LinkedIn, email, and phone links pull from `src/data/content.js` — update them there.
+Build command `npm run build`, publish directory `dist`.

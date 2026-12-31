@@ -1,188 +1,99 @@
-import { useState } from "react";
-import Section from "./Section";
-import { profile } from "../data/content";
-import {
-  CheckIcon,
-  ClockIcon,
-  CopyIcon,
-  LinkedInIcon,
-  MailIcon,
-  PinIcon,
-  WhatsAppIcon,
-} from "./icons";
+import { useEffect, useRef, useState } from "react";
+import { profile } from "../data/content.js";
+import ExternalLink from "./ExternalLink.jsx";
 
-const facts = [
-  { label: "Based in", value: profile.location, icon: PinIcon },
-  { label: "Timezone", value: profile.timezone, icon: ClockIcon },
-  { label: "What to send", value: "Role, timeline, and stack", icon: MailIcon },
-];
+function CopyEmail() {
+  const [status, setStatus] = useState("idle");
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  async function copy() {
+    clearTimeout(timer.current);
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setStatus("copied");
+    } catch {
+      setStatus("failed");
+    }
+    timer.current = setTimeout(() => setStatus("idle"), 2500);
+  }
+
+  return (
+    <>
+      <button type="button" onClick={copy} className="button">
+        {{ idle: "Copy email", copied: "Email copied", failed: "Copy it from the card" }[status]}
+      </button>
+      <span role="status" className="sr-only">
+        {{ idle: "", copied: "Email copied", failed: "Could not copy. The address is written on the card." }[status]}
+      </span>
+    </>
+  );
+}
+
+const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Karachi", hour: "numeric", minute: "2-digit", hour12: true });
+
+/** Filled in after load, because the page is built ahead of time. */
+function LahoreTime() {
+  const [time, setTime] = useState(null);
+  useEffect(() => {
+    const tick = () => setTime(clock.format(new Date()));
+    tick();
+    const timer = setInterval(tick, 15000);
+    return () => clearInterval(timer);
+  }, []);
+  return <span>{time ?? profile.timezone}</span>;
+}
 
 const channels = [
-  {
-    key: "email",
-    label: "Email",
-    value: profile.email,
-    href: profile.emailHref,
-    hint: "Roles, briefs, and formal intros",
-    cta: "Send a brief",
-    icon: MailIcon,
-    tone: "coral",
-    featured: true,
-    external: true,
-    copyValue: profile.email,
-  },
-  {
-    key: "linkedin",
-    label: "LinkedIn",
-    value: "muhammad-qasim--",
-    href: profile.linkedin,
-    hint: "Background, recommendations, DMs",
-    cta: "View profile",
-    icon: LinkedInIcon,
-    tone: "sea",
-    external: true,
-    copyValue: profile.linkedin,
-  },
-  {
-    key: "phone",
-    label: "WhatsApp",
-    value: profile.phone,
-    href: `https://wa.me/${profile.phoneHref.replace("+", "")}`,
-    hint: "Short follow-ups after email",
-    cta: "Message",
-    icon: WhatsAppIcon,
-    tone: "wa",
-    external: true,
-    copyValue: profile.phone,
-  },
+  { name: "LinkedIn", note: "My work history", href: profile.linkedin },
+  { name: "GitHub", note: "My code", href: profile.github },
+  { name: "WhatsApp", note: "A quick message", href: profile.whatsapp },
 ];
 
 export default function Contact() {
-  const [copied, setCopied] = useState(null);
-
-  const copy = async (key, value) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(key);
-      window.setTimeout(() => setCopied(null), 1600);
-    } catch {
-      setCopied(null);
-    }
-  };
-
   return (
-    <Section
-      id="contact"
-      title="Let’s talk about your product"
-      intro="Hiring for Flutter or React Native? Share the role, timeline, and stack — you’ll get a clear reply on fit and next steps."
-    >
-      <div className="contact-shell">
-        <div className="contact-hero">
-          <div className="contact-hero-glow" aria-hidden="true" />
-          <div className="contact-hero-copy">
-            <div className="contact-status">
-              <span className="contact-status-dot" aria-hidden="true" />
-              {profile.status}
-            </div>
-            <h3 className="contact-hero-title font-display">
-              Need a mobile engineer who ships
-              <span className="contact-hero-dot" aria-hidden="true">
-                .
-              </span>
-            </h3>
-            <p className="contact-hero-text">
-              Start with email for roles and project briefs. Use LinkedIn or WhatsApp if you need a faster follow-up.
-            </p>
-          </div>
-          <div className="contact-hero-actions">
-            <a
-              href={profile.emailHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-primary-cta"
-            >
-              Send the brief
-              <span aria-hidden="true">→</span>
+    <section id="contact" aria-labelledby="contact-title" className="border-t border-line py-14 sm:py-20">
+      <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-12 lg:items-center">
+        <div className="lg:col-span-7">
+          <h2 id="contact-title" className="display text-[clamp(2.5rem,5.4vw,4.75rem)] leading-[1.02]">
+            Need an engineer who can ship AI in a real product?
+          </h2>
+          <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted">
+            I am open to software engineering roles, on AI products or mobile apps. Tell me what you are building.
+          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href={profile.emailHref} target="_blank" rel="noreferrer" className="button button-primary">
+              Email me<span className="sr-only">, opens Gmail in a new tab</span>
             </a>
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-secondary-cta"
-            >
-              View LinkedIn
-            </a>
+            <CopyEmail />
+            {profile.cv && (
+              <a href={profile.cv} download className="button">
+                Download CV
+              </a>
+            )}
           </div>
         </div>
-
-        <ul className="contact-list">
-          {channels.map((row, index) => {
-            const Icon = row.icon;
-            return (
-              <li
-                key={row.key}
-                className={`contact-card contact-tone-${row.tone}${row.featured ? " is-featured" : ""}`}
-                style={{ "--i": index }}
-              >
-                <span className="contact-card-accent" aria-hidden="true" />
-                <a
-                  href={row.href}
-                  className="contact-card-main"
-                  {...(row.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                >
-                  <span className="contact-card-icon">
-                    <Icon size={20} />
-                  </span>
-                  <span className="contact-card-copy">
-                    <span className="contact-card-label">
-                      {row.label}
-                      {row.featured && <em>Best first step</em>}
-                    </span>
-                    <span className="contact-card-value">{row.value}</span>
-                    <span className="contact-card-hint">{row.hint}</span>
-                  </span>
-                </a>
-                <div className="contact-card-actions">
-                  <a
-                    href={row.href}
-                    className="contact-card-cta"
-                    {...(row.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  >
-                    {row.cta}
-                    <span aria-hidden="true">→</span>
-                  </a>
-                  <button
-                    type="button"
-                    className="contact-copy"
-                    onClick={() => copy(row.key, row.copyValue)}
-                    aria-label={`Copy ${row.label}`}
-                  >
-                    {copied === row.key ? <CheckIcon /> : <CopyIcon />}
-                    <span>{copied === row.key ? "Copied" : "Copy"}</span>
-                  </button>
-                </div>
+        <div className="contact-card min-w-0 lg:col-span-5">
+          <div className="p-6 sm:p-8">
+            <p className="flex flex-wrap justify-between gap-x-6 text-muted">
+              <span>{profile.location}</span>
+              <LahoreTime />
+            </p>
+            <p className="mt-5 text-muted">Email is the best way to reach me</p>
+            <p className="mt-1 text-lg font-semibold break-words select-all sm:text-xl">{profile.email}</p>
+          </div>
+          <ul>
+            {channels.map((c) => (
+              <li key={c.name}>
+                <ExternalLink href={c.href} className="channel">
+                  <span className="display text-xl">{c.name}</span>
+                  <span className="ml-auto text-right text-muted">{c.note}</span>
+                </ExternalLink>
               </li>
-            );
-          })}
-        </ul>
-
-        <ul className="contact-facts">
-          {facts.map((fact) => {
-            const Icon = fact.icon;
-            return (
-              <li key={fact.label} className="contact-fact">
-                <span className="contact-fact-icon">
-                  <Icon size={16} />
-                </span>
-                <div>
-                  <p className="contact-fact-label">{fact.label}</p>
-                  <p className="contact-fact-value">{fact.value}</p>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ul>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }
